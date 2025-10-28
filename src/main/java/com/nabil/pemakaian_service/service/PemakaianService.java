@@ -24,6 +24,19 @@ public class PemakaianService {
         return pemakaianRepository.save(pemakaian);
     }
 
+    public Pemakaian updatePemakaian(Long id, Pemakaian pemakaianDetails) {
+        Pemakaian pemakaian = pemakaianRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Pemakaian tidak ditemukan: " + id));
+
+        // pemakaian.setKdTransaksi(kdTransaksi);
+        pemakaian.setPelanggan(pemakaianDetails.getPelanggan());
+        pemakaian.setMeterbulanini(pemakaianDetails.getMeterbulanini());
+        pemakaian.setMeterbulanini(pemakaianDetails.getMeterbulanini());
+        pemakaian.setTarif_permeter(pemakaianDetails.getTarif_permeter());
+
+        return pemakaianRepository.save(pemakaian);
+    }
+
     public void deletePemakaian(Long id) {
         pemakaianRepository.deleteById(id);
     }
